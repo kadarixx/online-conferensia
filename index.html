@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цифровая среда — онлайн-конференция</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#home">
+      <span class="brand__dot" aria-hidden="true"></span>
+      Цифровая среда
+    </a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">Меню</button>
+    <nav class="nav" id="nav" aria-label="Основная навигация"></nav>
+    <label class="demo">
+      <span>Режим просмотра</span>
+      <select id="roleSelect">
+        <option value="guest">Гость</option>
+        <option value="participant">Участник</option>
+        <option value="admin">Администратор</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+
+  <!-- Главная -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero__text">
+        <p class="hero__meta">Онлайн-конференция · 29–30 декабря 2026</p>
+        <h1>Цифровая среда: образование и наука</h1>
+        <p class="hero__lead">Два дня докладов, секций и обсуждений о том, как технологии меняют обучение и исследования. Участвуйте из любой точки мира — нужен только браузер.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#register">Регистрация</a>
+          <a class="btn btn--ghost" href="#theses">Подать тезисы</a>
+        </div>
+      </div>
+      <div class="hero-visual"><img src="assets/conference-hall.svg" alt="Иллюстрация онлайн-конференции"><div class="visual-tag"><span class="live-dot"></span> Онлайн · 2 дня · 4 секции</div></div>
+      <div class="call" aria-hidden="true" style="display:none">
+        <div class="call__bar"><i></i><i></i><i></i><span>Пленарное заседание · идёт эфир</span></div>
+        <div class="call__grid">
+          <div class="tile tile--main"><b>ИП</b><small>И. Петрова, докладчик</small></div>
+          <div class="tile"><b>АС</b></div>
+          <div class="tile"><b>МК</b></div>
+          <div class="tile"><b>ДЛ</b></div>
+          <div class="tile"><b>ЕВ</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><strong>2 дня</strong><span>пленарные доклады и 4 секции</span></div>
+      <div><strong>Онлайн</strong><span>видеовстреча, ссылка в личном кабинете</span></div>
+      <div><strong>до 26 декабря</strong><span>приём тезисов и редактирование</span></div>
+      <div><strong>Бесплатно</strong><span>участие как слушатель и докладчик</span></div>
+    </div>
+
+    <!-- Дополнительные сервисы по методическим указаниям -->
+    <section class="services-panel" aria-label="Дополнительные сервисы сайта">
+      <div class="service-welcome">
+        <div><span class="eyebrow">РАДЫ ВАС ВИДЕТЬ</span><h2 id="timeGreeting">Добро пожаловать!</h2><p>Сегодня самое время поделиться научными идеями.</p></div>
+        <div class="service-clock"><span>Текущее время</span><strong id="liveClock">--:--:--</strong><small id="liveDate"></small></div>
+      </div>
+      <div class="promo-banner" id="promoBanner" role="region" aria-label="Информационный баннер">
+        <div><span class="eyebrow">ОБЪЯВЛЕНИЕ ОРГКОМИТЕТА</span><h3 id="bannerTitle">Регистрация открыта</h3><p id="bannerText">Присоединяйтесь к онлайн-конференции и расскажите о своих исследованиях.</p></div>
+        <div class="banner-controls"><button type="button" class="btn btn--ghost btn--small" id="bannerPrev" aria-label="Предыдущий баннер">‹</button><span id="bannerCounter">1 / 3</span><button type="button" class="btn btn--ghost btn--small" id="bannerNext" aria-label="Следующий баннер">›</button></div>
+      </div>
+      <div class="calendar-card card">
+        <div class="calendar-head"><div><span class="eyebrow">КАЛЕНДАРЬ СОБЫТИЙ</span><h3>Декабрь 2026</h3></div><span class="calendar-note">29–30 декабря — конференция</span></div>
+        <div class="calendar-grid" id="conferenceCalendar" aria-label="Календарь декабря 2026"></div>
+        <p class="calendar-legend"><i></i> Дни проведения конференции <b>•</b> Наведите на дату, чтобы увидеть событие</p>
+      </div>
+    </section>
+
+    <h2>О конференции</h2>
+    <div class="about">
+      <p>Конференция объединяет преподавателей, исследователей и студентов, которые работают с цифровыми инструментами в образовании. Лучшие тезисы войдут в электронный сборник материалов.</p>
+      <p>Тематика: онлайн-обучение, образовательная аналитика, искусственный интеллект в учебном процессе, цифровая безопасность, открытые образовательные ресурсы.</p>
+    </div>
+    <div class="section-heading"><div><span class="eyebrow">НАПРАВЛЕНИЯ</span><h2>О чём будем говорить</h2></div><p>Объединяем идеи, исследования и практический опыт</p></div>
+    <div class="visual-grid">
+      <article class="visual-card"><img src="assets/education.svg" alt="Цифровое образование"><div><h3>Цифровое образование</h3><p>Новые форматы обучения и образовательные платформы</p></div></article>
+      <article class="visual-card"><img src="assets/research.svg" alt="Научные исследования"><div><h3>Научные исследования</h3><p>Аналитика, публикации и обмен результатами</p></div></article>
+      <article class="visual-card"><img src="assets/discussion.svg" alt="Обсуждение экспертов"><div><h3>Экспертные дискуссии</h3><p>Совместный поиск решений и профессиональный диалог</p></div></article>
+      <article class="visual-card"><img src="assets/security.svg" alt="Цифровая безопасность"><div><h3>Цифровая безопасность</h3><p>Защита данных и ответственное применение технологий</p></div></article>
+      <article class="visual-card"><img src="assets/presentation.svg" alt="Доклады и презентации"><div><h3>Доклады и презентации</h3><p>Выступления исследователей и молодых учёных</p></div></article>
+      <article class="visual-card"><img src="assets/network.svg" alt="Научное сообщество"><div><h3>Научное сообщество</h3><p>Знакомства, сотрудничество и новые проекты</p></div></article>
+    </div>
+    <div class="online-banner"><img src="assets/online.svg" alt="Участие в конференции онлайн"><div><span class="eyebrow">УЧАСТВУЙТЕ ОТКУДА УГОДНО</span><h2>Вся конференция — в одном окне браузера</h2><p>После подтверждения заявки участнику станет доступна ссылка на онлайн-трансляцию и материалы конференции.</p><a class="btn btn--primary" href="#register">Стать участником</a></div></div>
+  </section>
+
+  <!-- Программа -->
+  <section class="view" id="view-program">
+    <div class="page-hero"><div><span class="eyebrow">29–30 ДЕКАБРЯ 2026 · ОНЛАЙН</span><h1>Программа конференции</h1><p>Два насыщенных дня: пленарные выступления, тематические секции и совместное обсуждение результатов.</p><div class="page-tags"><span>8 событий</span><span>4 секции</span><span>Прямой эфир</span></div></div><img src="assets/presentation.svg" alt="Иллюстрация выступления на конференции"></div>
+    <div id="programList"></div>
+  </section>
+
+  <!-- Важные даты -->
+  <section class="view" id="view-dates">
+    <div class="page-hero"><div><span class="eyebrow">ПЛАНИРУЙТЕ УЧАСТИЕ</span><h1>Важные даты</h1><p>Следите за сроками регистрации, рассмотрения тезисов и проведения онлайн-конференции.</p><div class="page-tags"><span>Регистрация открыта</span><span>Дедлайн тезисов — 26 декабря</span></div></div><img src="assets/research.svg" alt="Иллюстрация научного планирования"></div>
+    <ol class="timeline" id="datesList"></ol>
+  </section>
+
+  <!-- Требования к тезисам -->
+  <section class="view" id="view-requirements">
+    <div class="page-hero"><div><span class="eyebrow">ПОДГОТОВКА МАТЕРИАЛОВ</span><h1>Требования к тезисам</h1><p>Проверьте оформление перед отправкой, чтобы оргкомитет мог быстрее рассмотреть вашу работу.</p><div class="page-tags"><span>PDF / DOCX</span><span>1–2 страницы</span><span>До 5 МБ</span></div></div><img src="assets/education.svg" alt="Иллюстрация учебных материалов"></div>
+    <div class="card prose">
+      <ul>
+        <li>Формат файла: PDF или DOCX, размер до 5 МБ.</li>
+        <li>Название — не более 120 символов, авторы — через запятую.</li>
+        <li>Аннотация: 150–250 слов, без формул и ссылок на рисунки.</li>
+        <li>Ключевые слова: от 3 до 6, через запятую.</li>
+        <li>Объём тезисов — 1–2 страницы, шрифт 12 pt, поля 2 см.</li>
+        <li>Тезисы редактируются до 26 декабря 2026 года. После этой даты изменения недоступны.</li>
+      </ul>
+      <p>Статус тезисов можно отслеживать в личном кабинете: «Отправлено», «Принято» или «Отклонено». При смене статуса приходит письмо.</p>
+      <a class="btn btn--primary" href="#theses">Подать тезисы</a>
+    </div>
+    <div class="checklist-panel"><h2>Перед отправкой проверьте</h2><div class="checklist-grid"><div>✓ Название отражает содержание работы</div><div>✓ Указаны все авторы и организации</div><div>✓ Аннотация содержит 150–250 слов</div><div>✓ Добавлено от 3 до 6 ключевых слов</div><div>✓ Файл сохранён в PDF или DOCX</div><div>✓ Размер файла не превышает 5 МБ</div></div><img src="assets/presentation.svg" alt=""></div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="view" id="view-contacts">
+    <div class="page-hero"><div><span class="eyebrow">МЫ НА СВЯЗИ</span><h1>Контакты оргкомитета</h1><p>Поможем с регистрацией, подачей тезисов и подключением к онлайн-трансляции.</p><div class="page-tags"><span>Ответ до 2 рабочих дней</span><span>Пн–пт · 10:00–18:00 МСК</span></div></div><img src="assets/discussion.svg" alt="Иллюстрация общения участников"></div>
+    <p class="section-intro">Если возникли вопросы по регистрации, тезисам или подключению к трансляции, свяжитесь с оргкомитетом.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Оргкомитет</h3>
+        <p>Email: <a href="mailto:daramur8@gmail.com">daramur8@gmail.com</a><br>Телефон: +7 (909) 210-40-77<br>Ответ в течение двух рабочих дней.</p>
+      </div>
+      <div class="card">
+        <h3>Организатор</h3>
+        <p>Базовая кафедра кибернетики в системах организационного управления<br>ВГТУ, г. Воронеж<br>Пн–пт, 10:00–18:00 (МСК)</p>
+      </div>
+    </div>
+    <div class="contact-help card"><h2>Частые вопросы</h2><details><summary>Как получить ссылку на онлайн-встречу?</summary><p>После подтверждения заявки ссылка будет доступна в разделе «Подключиться».</p></details><details><summary>Где посмотреть статус тезисов?</summary><p>Войдите в личный кабинет: там отображается текущий статус и сообщения оргкомитета.</p></details><details><summary>Можно ли изменить тезисы?</summary><p>Редактирование доступно до 26 декабря 2026 года.</p></details></div>
+  </section>
+
+  <!-- Вход -->
+  <section class="view" id="view-login">
+    <div class="formcard">
+      <div class="form-intro"><img src="assets/security.svg" alt=""><div><span class="eyebrow">ЛИЧНЫЙ ДОСТУП</span><h1>Вход</h1><p>Управляйте заявкой, тезисами и сообщениями оргкомитета в одном месте.</p></div></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username"><div class="error"></div></div>
+        <div class="field"><label for="loginPass">Пароль</label><input id="loginPass" type="password" autocomplete="current-password"><div class="error"></div></div>
+        <button class="btn btn--primary btn--block">Войти</button>
+        <p class="hint">Подсказка для демо: email с «admin» войдёт как администратор, любой другой — как участник.</p>
+      </form>
+      <p class="alt">Нет аккаунта? <a href="#register">Зарегистрироваться</a></p>
+    </div>
+  </section>
+
+  <!-- Регистрация -->
+  <section class="view" id="view-register">
+    <div class="formcard formcard--wide">
+      <div class="form-intro"><img src="assets/online.svg" alt=""><div><span class="eyebrow">СТАНЬТЕ УЧАСТНИКОМ</span><h1>Регистрация на конференцию</h1><p>Заполните заявку и выберите формат участия: слушатель или докладчик.</p></div></div>
+      <form id="registerForm" novalidate>
+        <div class="field"><label for="regName">ФИО</label><input id="regName" type="text" autocomplete="name"><div class="error"></div></div>
+        <div class="field"><label for="regOrg">Организация</label><input id="regOrg" type="text"><div class="error"></div></div>
+        <div class="row2">
+          <div class="field"><label for="regEmail">Email</label><input id="regEmail" type="email" autocomplete="email"><div class="error"></div></div>
+          <div class="field"><label for="regPass">Пароль (от 8 символов)</label><input id="regPass" type="password" autocomplete="new-password"><div class="error"></div></div>
+        </div>
+        <fieldset class="field">
+          <legend>Форма участия</legend>
+          <label class="choice"><input type="radio" name="regType" value="listener" checked> Слушатель</label>
+          <label class="choice"><input type="radio" name="regType" value="speaker"> Докладчик</label>
+        </fieldset>
+        <div class="field">
+          <label class="choice"><input id="regConsent" type="checkbox"> Согласен на обработку персональных данных</label>
+          <div class="error"></div>
+        </div>
+        <button class="btn btn--primary">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Подача тезисов -->
+  <section class="view" id="view-theses">
+    <div class="formcard formcard--wide">
+      <div class="form-intro"><img src="assets/research.svg" alt=""><div><span class="eyebrow">НАУЧНАЯ ПРОГРАММА</span><h1 id="thesesTitle">Подача тезисов</h1><p>Представьте результаты исследования коллегам и получите обратную связь.</p></div></div>
+      <p class="deadline">Редактирование доступно до 26 декабря 2026.</p>
+      <form id="thesisForm" novalidate>
+        <div class="field"><label for="thTitle">Название</label><input id="thTitle" type="text" maxlength="120"><div class="error"></div></div>
+        <div class="field"><label for="thAuthors">Авторы</label><input id="thAuthors" type="text" placeholder="Иванов И. И., Петрова А. С."><div class="error"></div></div>
+        <div class="field"><label for="thAbstract">Аннотация</label><textarea id="thAbstract" rows="5"></textarea><div class="error"></div></div>
+        <div class="field"><label for="thKeywords">Ключевые слова</label><input id="thKeywords" type="text" placeholder="через запятую"><div class="error"></div></div>
+        <div class="field"><label for="thFile">Файл (PDF или DOCX, до 5 МБ)</label><input id="thFile" type="file" accept=".pdf,.docx"><div class="error"></div></div>
+        <button class="btn btn--primary" id="thSubmit">Отправить тезисы</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Личный кабинет -->
+  <section class="view" id="view-cabinet">
+    <h1>Личный кабинет</h1>
+    <div id="cabinetBody"></div>
+  </section>
+
+  <!-- Подключиться -->
+  <section class="view" id="view-join">
+    <h1>Подключиться</h1>
+    <div id="joinBody"></div>
+  </section>
+
+  <!-- Админка -->
+  <section class="view" id="view-admin">
+    <h1>Админка конференции</h1>
+    <div class="tabs" id="adminTabs" role="tablist"></div>
+    <div id="adminBody"></div>
+  </section>
+
+</main>
+
+<footer class="footer"><div class="wrap"><span>Цифровая среда, 2026</span><span>Обратная связь: <a href="mailto:daramur8@gmail.com">daramur8@gmail.com</a></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="custom-context" id="customContext" role="menu" aria-label="Быстрые действия">
+  <button type="button" role="menuitem" data-go="home">Главная</button>
+  <button type="button" role="menuitem" data-go="program">Программа конференции</button>
+  <button type="button" role="menuitem" data-go="register">Регистрация</button>
+  <button type="button" role="menuitem" data-go="theses">Подать тезисы</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
